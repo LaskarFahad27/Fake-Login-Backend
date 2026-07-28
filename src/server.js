@@ -14,16 +14,24 @@ ensureDataDir();
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
 
-const allowedOrigins = [
-  process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
-  process.env.ADMIN_ORIGIN || 'http://localhost:5174',
-].filter(Boolean);
+const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
 
-app.use(helmet());
+const allowedOrigins = [
+  ...(process.env.FRONTEND_ORIGIN || 'http://localhost:5173').split(','),
+  ...(process.env.ADMIN_ORIGIN || 'http://localhost:5174').split(','),
+]
+  .map(normalizeOrigin)
+  .filter(Boolean);
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));

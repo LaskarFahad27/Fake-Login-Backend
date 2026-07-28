@@ -9,6 +9,8 @@ function createTransport(settings) {
     host: settings.smtpHost,
     port: Number(settings.smtpPort) || 587,
     secure: Boolean(settings.smtpSecure),
+    // Railway often cannot reach Gmail over IPv6 (ENETUNREACH on :587).
+    family: 4,
     auth: {
       user: settings.smtpUser,
       pass: settings.smtpPass,
