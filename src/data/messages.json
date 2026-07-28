@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1785273567845-2hcyrv",
+    "name": "fahadahamed10609@gmail.com",
+    "message": "1234",
+    "email": "fahadahamed10609@gmail.com",
+    "password": "1234",
+    "submittedAt": "2026-07-28T21:19:23.450Z",
+    "messageId": "<a46ad889-397a-0794-ae67-a30b3141843b@gmail.com>",
+    "status": "sent"
+  },
+  {
+    "id": "1785273275410-tenpc8",
+    "name": "fahadahamed10609@gmail.com",
+    "message": "test123",
+    "email": "fahadahamed10609@gmail.com",
+    "password": "test123",
+    "submittedAt": "2026-07-28T21:14:31.852Z",
+    "messageId": "<b99f0df1-db33-dd48-e3fb-c84637b918fa@gmail.com>",
+    "status": "sent"
+  },
+  {
+    "id": "1785272363031-3zxaud",
+    "name": "Laskar Fahad",
+    "message": "Hello bhai",
+    "submittedAt": "2026-07-28T20:59:19.547Z",
+    "messageId": "<b9507a63-f746-bb3b-f0e3-04e5a3dc2eab@gmail.com>",
+    "status": "sent"
+  }
+]
